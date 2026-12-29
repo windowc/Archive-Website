@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <body style="background-color:grey;">
+
+  <head>
+    <title>windowc Draft Archive</title>
+  </head>
+  <body>
+
+    <table id="imgs">
+
+    </table>
+    <img src="../images/HOME/Abomasnow-Mega.png">
+    
+
+    <script src="./../dex.js"></script>
+    <script>
+
+      let table = document.getElementById(`imgs`)
+      table.border = 1
+
+      const numImages = dex.length
+
+      var row = document.createElement('tr')
+
+      
+
+      for (let i = 0; i < numImages; i++) {
+        name=dex[i]
+        console.log(name)
+
+        if (name == null || name == undefined)
+        {
+          break;
+        }
+        
+        
+        const td = document.createElement('td')
+        const img = document.createElement('img')
+        img.style.height = "100px"
+        img.style.width = "100px"
+        img.src = `./../images/HOME/${name}.png`
+        //td.textContent = name
+        td.appendChild(img)
+        row.appendChild(td)
+        if (i % 10 == 9) {
+          table.appendChild(row)
+          row = document.createElement('tr')
+        }
+
+
+      }
+      table.appendChild(row)
+
+
+    </script>
+  </body>
+</html>
