@@ -18,7 +18,7 @@
       table.border = 2
 
       const numImages = dex.length
-      const boxSize = window.screen.width / 15
+      const boxSize = window.screen.width / 12
 
       var nameRow = document.createElement('tr')
       var imageRow = document.createElement('tr')
@@ -39,7 +39,7 @@
         nameTd.style.textAlign = "center"
         nameTd.style.verticalAlign = "middle"
         nameTd.style.fontWeight = "bold"
-        nameTd.style.fontSize = "28px"
+        nameTd.style.fontSize = "20px"
         nameTd.style.fontFamily = "Roboto"
 
         nameRow.appendChild(nameTd)
@@ -49,7 +49,7 @@
 
         imgTd.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
         img.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
-        img.src = `./../images/HOME/${name}.png`
+        img.src = `./../images/Sprite/${name}.png`
 
         imgTd.appendChild(img)
         imageRow.appendChild(imgTd)
