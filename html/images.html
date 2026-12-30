@@ -1,56 +1,71 @@
 <!doctype html>
 <html>
-  <body style="background-color:grey;">
+
+<body style="background-color:grey;">
 
   <head>
     <title>windowc Draft Archive</title>
   </head>
+
   <body>
 
-    <table id="imgs">
-
-    </table>    
+    <center><table id="imgs"></table></center>
 
     <script src="./../dex.js"></script>
     <script>
 
       let table = document.getElementById(`imgs`)
-      table.border = 1
+      table.border = 2
 
       const numImages = dex.length
+      const boxSize = window.screen.width / 15
 
-      var row = document.createElement('tr')
+      var nameRow = document.createElement('tr')
+      var imageRow = document.createElement('tr')
 
-      
+      var j = 0
 
       for (let i = 0; i < numImages; i++) {
-        name=dex[i]
-        console.log(name)
 
-        if (name == null || name == undefined)
-        {
-          break;
-        }
-        
-        
-        const td = document.createElement('td')
+        j = i
+        name = dex[j]
+
+        const nameTd = document.createElement('td')
+
+        nameTd.textContent = name
+        nameTd.style.height = `${0.4 * boxSize}px`
+        nameTd.style.width = `${boxSize}px`
+        nameTd.style.backgroundColor = "darkgrey"
+        nameTd.style.textAlign = "center"
+        nameTd.style.verticalAlign = "middle"
+        nameTd.style.fontWeight = "bold"
+        nameTd.style.fontSize = "28px"
+        nameTd.style.fontFamily = "Roboto"
+
+        nameRow.appendChild(nameTd)
+
+        const imgTd = document.createElement('td')
         const img = document.createElement('img')
-        img.style.height = "100px"
-        img.style.width = "100px"
+
+        imgTd.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
+        img.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
         img.src = `./../images/HOME/${name}.png`
-        //td.textContent = name
-        td.appendChild(img)
-        row.appendChild(td)
-        if (i % 10 == 9) {
-          table.appendChild(row)
-          row = document.createElement('tr')
+
+        imgTd.appendChild(img)
+        imageRow.appendChild(imgTd)
+
+        if (j % 10 == 9) {
+          table.appendChild(nameRow)
+          table.appendChild(imageRow)
+
+          nameRow = document.createElement('tr')
+          imageRow = document.createElement('tr')
         }
-
-
       }
-      table.appendChild(row)
+      table.appendChild(imageRow)
 
 
     </script>
   </body>
+
 </html>
