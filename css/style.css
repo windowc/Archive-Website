@@ -1,0 +1,13 @@
+/* Scrollable container */
+.table-container {
+  border: 3px solid black;
+  border-bottom:200px;
+  overflow-y: auto; /* Enables both horizontal and vertical scrolling */
+  height: 1000px; /* Limits table height for vertical scrolling */
+  width: 1670px;
+}
+
+.select-dropdown {
+    height:200px;
+    width:200px;
+}

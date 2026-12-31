@@ -1252,3 +1252,5 @@ var dex = [
 "Zygarde-50%",
 "Zygarde-Complete",
 ]
+
+dex.sort()

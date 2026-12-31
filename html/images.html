@@ -5,65 +5,83 @@
 
   <head>
     <title>windowc Draft Archive</title>
+    <link rel="stylesheet" href="./../css/style.css">
   </head>
 
   <body>
+    <select id="imageTypeSelect" style="font-size: 24px">
+      <option value="HOME">HOME Art</option>
+      <option value="Sprite">Box Sprite</option>
+    </select>
+    <center>
+      <div class="table-container">
+        <table id="imgs"></table>
+      </div>
+    </center>
 
-    <center><table id="imgs"></table></center>
 
     <script src="./../dex.js"></script>
     <script>
+      populateTable("HOME")
 
-      let table = document.getElementById(`imgs`)
-      table.border = 2
+      function populateTable(imageType) {
+        let table = document.getElementById(`imgs`)
+        table.innerHTML = ""
+        table.border = 2
 
-      const numImages = dex.length
-      const boxSize = window.screen.width / 12
+        const numImages = dex.length
+        const boxSize = window.screen.width / 12
 
-      var nameRow = document.createElement('tr')
-      var imageRow = document.createElement('tr')
+        var nameRow = document.createElement('tr')
+        var imageRow = document.createElement('tr')
 
-      var j = 0
+        var j = 0
 
-      for (let i = 0; i < numImages; i++) {
+        for (let i = 0; i < numImages; i++) {
 
-        j = i
-        name = dex[j]
+          j = i
+          name = dex[j]
 
-        const nameTd = document.createElement('td')
+          const nameTd = document.createElement('td')
 
-        nameTd.textContent = name
-        nameTd.style.height = `${0.4 * boxSize}px`
-        nameTd.style.width = `${boxSize}px`
-        nameTd.style.backgroundColor = "darkgrey"
-        nameTd.style.textAlign = "center"
-        nameTd.style.verticalAlign = "middle"
-        nameTd.style.fontWeight = "bold"
-        nameTd.style.fontSize = "20px"
-        nameTd.style.fontFamily = "Roboto"
+          nameTd.textContent = name
+          nameTd.style.height = `${0.4 * boxSize}px`
+          nameTd.style.width = `${boxSize}px`
+          nameTd.style.backgroundColor = "darkgrey"
+          nameTd.style.textAlign = "center"
+          nameTd.style.verticalAlign = "middle"
+          nameTd.style.fontWeight = "bold"
+          nameTd.style.fontSize = "20px"
+          nameTd.style.fontFamily = "Roboto"
 
-        nameRow.appendChild(nameTd)
+          nameRow.appendChild(nameTd)
 
-        const imgTd = document.createElement('td')
-        const img = document.createElement('img')
+          const imgTd = document.createElement('td')
+          const img = document.createElement('img')
 
-        imgTd.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
-        img.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
-        img.src = `./../images/Sprite/${name}.png`
+          imgTd.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
+          img.style = `background-color:darkgrey; height:${boxSize}px; width:${boxSize}px;`
+          img.src = `./../images/${imageType}/${name}.png`
 
-        imgTd.appendChild(img)
-        imageRow.appendChild(imgTd)
+          imgTd.appendChild(img)
+          imageRow.appendChild(imgTd)
 
-        if (j % 10 == 9) {
-          table.appendChild(nameRow)
-          table.appendChild(imageRow)
+          if (j % 10 == 9) {
+            table.appendChild(nameRow)
+            table.appendChild(imageRow)
 
-          nameRow = document.createElement('tr')
-          imageRow = document.createElement('tr')
+            nameRow = document.createElement('tr')
+            imageRow = document.createElement('tr')
+          }
         }
+        table.appendChild(nameRow)
+        table.appendChild(imageRow)
       }
-      table.appendChild(imageRow)
 
+      var dropdown = document.getElementById("imageTypeSelect")
+      dropdown.addEventListener("change", function () {
+        populateTable(dropdown.value)
+      })
 
     </script>
   </body>
